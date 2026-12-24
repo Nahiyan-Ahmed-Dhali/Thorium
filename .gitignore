@@ -1,0 +1,13 @@
+/target/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+data/logs/*
+data/cache/*
+models/whisper/*
+!models/whisper/.gitkeep
+models/wake_word/*
+!models/wake_word/.gitkeep
+models/tts/*
+!models/tts/.gitkeep

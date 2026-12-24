@@ -1,0 +1,14 @@
+[assistant]
+wake_phrase = "thorium"
+
+[audio]
+sample_rate = 16000
+silence_seconds = 0.9
+energy_threshold = 0.012
+min_speech_seconds = 0.35
+
+[speech]
+model = "base.en"
+
+# Optional. Leave unset to use "python" from PATH.
+# python_executable = ".venv\\Scripts\\python.exe"

@@ -1,0 +1,30 @@
+[[commands]]
+id = "open_notepad"
+phrases = ["open notepad", "launch notepad", "start notepad"]
+action = "open_app"
+argument = "notepad.exe"
+
+[[commands]]
+id = "open_calculator"
+phrases = ["open calculator", "launch calculator", "start calculator"]
+action = "open_app"
+argument = "calc.exe"
+
+[[commands]]
+id = "open_file_explorer"
+phrases = ["open file explorer", "open explorer"]
+action = "open_app"
+argument = "explorer.exe"
+
+# These demonstrate the GUI automation command IDs. They will report a clear
+# error until the verified RustAutoGUI API is connected in the adapter.
+[[commands]]
+id = "left_click"
+phrases = ["click", "left click"]
+action = "mouse_click"
+
+[[commands]]
+id = "type_hello"
+phrases = ["type hello"]
+action = "type_text"
+argument = "Hello!"

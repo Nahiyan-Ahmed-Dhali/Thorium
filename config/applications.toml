@@ -1,0 +1,4 @@
+[applications]
+notepad = "notepad.exe"
+calculator = "calc.exe"
+file_explorer = "explorer.exe"
