@@ -1,116 +1,89 @@
-# Thorium 2.0
+Thorium 2.0
 
-A local, predefined-command desktop voice assistant. Python handles speech recognition; Rust handles command matching and execution. There is no LLM and no cloud AI.
+A local, predefined-command desktop voice assistant for Windows. Python handles speech recognition, and Rust handles command matching and execution. There is no LLM and no cloud AI.
 
-## Current status
+Current Status
 
 This repository is a functional development scaffold:
-- Python microphone capture and local Faster-Whisper transcription.
-- A simple energy-based voice activity detector.
-- Wake phrase filtering (`thorium` by default).
-- JSON-lines IPC from Python to Rust.
-- TOML command aliases and deterministic matching.
-- Windows application launching.
-- A clearly isolated GUI automation adapter awaiting verification against the exact RustAutoGUI crate/API you intend to use.
+• Python microphone capture and local Faster-Whisper transcription
+• Simple energy-based voice activity detector
+• Wake phrase filtering (thorium by default)
+• JSON-lines IPC from Python to Rust
+• TOML command aliases and deterministic matching
+• Windows application launching
+• Isolated GUI automation adapter awaiting verification against the exact RustAutoGUI crate/API you intend to use
+Note: The RustAutoGUI adapter intentionally returns an explanatory error until its real API is wired in. No guessed third-party API is included.
 
-The RustAutoGUI adapter intentionally returns an explanatory error until its real API is wired in. No guessed third-party API is included.
+Requirements
 
-## Requirements
+• Windows 10 or Windows 11 (64-bit)
+• Rust stable toolchain
+• Python 3.10–3.12 (recommended)
+• A working microphone
+• Internet access for the initial Whisper model download (unless you place a model locally)
 
-- Windows 10/11 (the included app-launch command is Windows-specific).
-- Rust stable toolchain.
-- Python 3.10–3.12 recommended.
-- A working microphone.
-- Internet only for the first Whisper model download, unless you manually place a model locally.
+Setup
 
-## Setup
 
-### 1. Python environment
+1. Python Environment
 
-PowerShell, from the project root:
-
-```powershell
+Run the following commands in PowerShell from the project root:
+powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r python\requirements.txt
-```
+Use code with caution.
 
-### 2. Choose a Whisper model
+2. Choose a Whisper Model
 
-The default is `small.en`. Faster-Whisper downloads it on first run and caches it. For a slower computer, change `model` in `config/settings.toml` to `base.en` or `tiny.en`.
+The default model is small.en. Faster-Whisper downloads it automatically on the first run and caches it locally. For slower hardware, change model in config/settings.toml to base.en or tiny.en.
 
-### 3. Configure commands
+3. Configure Commands
 
-Edit `config/commands.toml`. Each command has an ID, a list of exact phrases/aliases, an action, and an optional argument.
-
-Example:
-
-```toml
+Edit config/commands.toml. Each command requires an ID, a list of exact phrases/aliases, an action, and an optional argument:
+toml
 [[commands]]
 id = "open_notepad"
 phrases = ["open notepad", "launch notepad", "start notepad"]
 action = "open_app"
 argument = "notepad.exe"
-```
+Use code with caution.
 
-### 4. Run
+4. Run
 
-```powershell
+powershell
 cargo run
-```
+Use code with caution.
+Thorium starts the Python worker as a child process. Speak the wake phrase followed by a configured command—for example: "Thorium, open notepad."
 
-Thorium starts the Python worker as a child process. Speak the wake phrase followed by a configured command, for example: "Thorium, open notepad."
+Configuration
 
-## Configuration
+• config/settings.toml — Microphone, Whisper model, wake phrase, and recognition settings.
+• config/commands.toml — Deterministic command definitions.
+• config/applications.toml — Optional application shortcuts.
 
-- `config/settings.toml`: microphone, Whisper model, wake phrase and recognition settings.
-- `config/commands.toml`: deterministic command definitions.
-- `config/applications.toml`: optional application shortcuts.
-
-## IPC format
+IPC Format
 
 Python writes one JSON object per line to stdout:
-
-```json
+json
 {"type":"transcript","text":"thorium open notepad","confidence":0.91}
-```
-
+Use code with caution.
 Diagnostics go to stderr so stdout remains machine-readable.
 
-## Safety
+RustAutoGUI Integration
 
-- Add only commands you understand.
-- Do not map destructive actions to short or ambiguous phrases.
-- Add confirmation handling before implementing shutdown, deletion, purchases, or other irreversible actions.
-- The current sample intentionally does not include shutdown/restart commands.
-- Speech recognition can mishear words. Test commands in a safe environment.
+GUI automation is isolated in src/automation/rustautogui_adapter.rs. Before implementing it, verify the exact crate/repository and API you want to use, then replace the adapter's placeholder implementation with calls from that documentation. The rest of the project does not depend on guessed API names.
 
-## RustAutoGUI integration
+Project Layout
 
-GUI automation is isolated in `src/automation/rustautogui_adapter.rs`. Before implementing it, verify the exact crate/repository and API you want to use. Replace the adapter's placeholder implementation with calls from that documentation. The rest of the project does not depend on guessed API names.
+Show Code
+Download diagram SVG
 
-## Project layout
+Safety
 
-```text
-Thorium-2.0/
-├── Cargo.toml
-├── src/
-│   ├── main.rs
-│   ├── lib.rs
-│   ├── core/
-│   ├── commands/
-│   ├── automation/
-│   ├── audio/
-│   ├── ipc/
-│   ├── response/
-│   ├── config/
-│   └── utils/
-├── python/
-│   ├── requirements.txt
-│   └── thorium_stt/
-├── config/
-├── models/
-├── data/
-└── scripts/
-```
+• Add only commands you understand.
+• Do not map destructive actions to short or ambiguous phrases.
+• Add confirmation handling before implementing shutdown, deletion, purchases, or other irreversible actions.
+• The current sample intentionally excludes shutdown and restart commands.
+• Speech recognition can mishear words—always test new commands in a safe environment.
